@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simuladores Interativos de Física</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            color: white;
+            padding: 60px 20px 40px;
+            margin-bottom: 50px;
+        }
+
+        .header h1 {
+            font-size: 3.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .header p {
+            font-size: 1.3em;
+            opacity: 0.95;
+            margin-bottom: 20px;
+        }
+
+        .header .tagline {
+            font-size: 1.1em;
+            opacity: 0.8;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+        }
+
+        .card-header {
+            padding: 30px 20px;
+            color: white;
+            font-size: 1.3em;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .card-header-1 {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .card-header-2 {
+            background: linear-gradient(135deg, #F093FB 0%, #F5576C 100%);
+        }
+
+        .card-header-3 {
+            background: linear-gradient(135deg, #4FACFE 0%, #00F2FE 100%);
+        }
+
+        .card-icon {
+            font-size: 2.5em;
+        }
+
+        .card-body {
+            padding: 25px;
+            flex: 1;
+        }
+
+        .card-body h3 {
+            color: #2C3E50;
+            margin-bottom: 12px;
+            font-size: 1.3em;
+        }
+
+        .card-body p {
+            color: #555;
+            line-height: 1.7;
+            margin-bottom: 15px;
+            font-size: 0.95em;
+        }
+
+        .features {
+            background: #F8F9FA;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .features h4 {
+            color: #667eea;
+            font-size: 0.95em;
+            margin-bottom: 10px;
+        }
+
+        .features ul {
+            list-style: none;
+            font-size: 0.9em;
+            color: #555;
+        }
+
+        .features li {
+            padding: 5px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .features li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #27AE60;
+            font-weight: bold;
+        }
+
+        .card-footer {
+            padding: 20px;
+            background: #F8F9FA;
+            border-top: 1px solid #ECF0F1;
+        }
+
+        .btn-access {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 1em;
+            width: 100%;
+            text-align: center;
+        }
+
+        .btn-access:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            color: white;
+            padding: 40px 20px;
+            border-top: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .footer h3 {
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        .footer p {
+            margin: 10px 0;
+            opacity: 0.9;
+        }
+
+        .social-links {
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .social-links a {
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            opacity: 0.8;
+            transform: scale(1.1);
+        }
+
+        /* Info Section */
+        .info-section {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 12px;
+            margin-bottom: 40px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .info-section h2 {
+            color: #2C3E50;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+            text-align: center;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .info-item {
+            text-align: center;
+        }
+
+        .info-item-icon {
+            font-size: 3em;
+            margin-bottom: 10px;
+        }
+
+        .info-item h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .info-item p {
+            color: #555;
+            font-size: 0.95em;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.5em;
+            }
+
+            .header p {
+                font-size: 1.1em;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Badges */
+        .badge {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            margin-right: 8px;
+            margin-bottom: 8px;
+        }
+
+        .badge-interactive {
+            background: #27AE60;
+        }
+
+        .badge-data {
+            background: #F39C12;
+        }
+
+        .badge-visual {
+            background: #E74C3C;
+        }
+
+        /* Code Block */
+        .code-section {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 12px;
+            margin-bottom: 40px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .code-section h2 {
+            color: #2C3E50;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+
+        .code-block {
+            background: #2C3E50;
+            color: #ECF0F1;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            margin: 15px 0;
+            line-height: 1.5;
+        }
+
+        .step {
+            margin-bottom: 20px;
+        }
+
+        .step h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .step p {
+            color: #555;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🎓 Simuladores Interativos de Física</h1>
+            <p>Aprenda Física através de simulações educativas interativas</p>
+            <div class="tagline">
+                Uma coleção de ferramentas visuais para entender conceitos complexos de Física do Ensino Médio de forma prática e intuitiva.
+            </div>
+        </div>
+
+        <!-- Cards -->
+        <div class="cards-grid">
+            <!-- Card 1: MRU -->
+            <div class="card">
+                <div class="card-header card-header-1">
+                    <span class="card-icon">🚗</span>
+                    <span>Simulação de MRU</span>
+                </div>
+                <div class="card-body">
+                    <h3>Movimento Retilíneo Uniforme</h3>
+                    <p>Visualize um carrinho se movendo com velocidade constante enquanto gráficos de posição e velocidade são construídos em tempo real.</p>
+
+                    <div class="features">
+                        <h4>🎯 Funcionalidades</h4>
+                        <ul>
+                            <li>Ajuste de parâmetros (s₀, v)</li>
+                            <li>Animação sincronizada</li>
+                            <li>Gráficos em tempo real</li>
+                            <li>Valores instantâneos</li>
+                        </ul>
+                    </div>
+
+                    <div style="margin-bottom: 15px;">
+                        <span class="badge badge-interactive">Interativa</span>
+                        <span class="badge badge-visual">Animada</span>
+                    </div>
+
+                    <p style="font-size: 0.85em; color: #7F8C8D; margin-bottom: 0;">
+                        <strong>Fórmula:</strong> s = s₀ + v·t
+                    </p>
+                </div>
+                <div class="card-footer">
+                    <a href="simulacao_mru.html" class="btn-access">Abrir Simulador →</a>
+                </div>
+            </div>
+
+            <!-- Card 2: Chuvas -->
+            <div class="card">
+                <div class="card-header card-header-2">
+                    <span class="card-icon">📊</span>
+                    <span>Análise de Chuvas</span>
+                </div>
+                <div class="card-body">
+                    <h3>Precipitação em Florianópolis</h3>
+                    <p>Analise dados reais de precipitação em Florianópolis, comparando 2026 com 2025 e a normal climatológica do INMET.</p>
+
+                    <div class="features">
+                        <h4>🎯 Funcionalidades</h4>
+                        <ul>
+                            <li>Dados reais do INMET</li>
+                            <li>Gráficos comparativos</li>
+                            <li>Análise histórica</li>
+                            <li>Tabela detalhada</li>
+                        </ul>
+                    </div>
+
+                    <div style="margin-bottom: 15px;">
+                        <span class="badge badge-data">Dados Reais</span>
+                        <span class="badge badge-interactive">Interativa</span>
+                    </div>
+
+                    <p style="font-size: 0.85em; color: #7F8C8D; margin-bottom: 0;">
+                        <strong>Período:</strong> Jan-Abr de 2026
+                    </p>
+                </div>
+                <div class="card-footer">
+                    <a href="grafico_chuvas_florianopolis.html" class="btn-access">Abrir Gráfico →</a>
+                </div>
+            </div>
+
+            <!-- Card 3: Mapa Mental -->
+            <div class="card">
+                <div class="card-header card-header-3">
+                    <span class="card-icon">🧠</span>
+                    <span>Mapa Mental</span>
+                </div>
+                <div class="card-body">
+                    <h3>Segunda Lei de Newton</h3>
+                    <p>Visualize a estrutura completa da Segunda Lei de Newton com definições, fórmulas, exemplos práticos e gráficos.</p>
+
+                    <div class="features">
+                        <h4>🎯 Funcionalidades</h4>
+                        <ul>
+                            <li>Estrutura hierárquica</li>
+                            <li>Exemplos do dia a dia</li>
+                            <li>Fórmulas visuais</li>
+                            <li>Design colorido</li>
+                        </ul>
+                    </div>
+
+                    <div style="margin-bottom: 15px;">
+                        <span class="badge badge-visual">Ilustrada</span>
+                        <span class="badge">Educativo</span>
+                    </div>
+
+                    <p style="font-size: 0.85em; color: #7F8C8D; margin-bottom: 0;">
+                        <strong>Fórmula:</strong> F = m × a
+                    </p>
+                </div>
+                <div class="card-footer">
+                    <a href="mapa_mental_2lei_newton.svg" class="btn-access">Abrir Mapa Mental →</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Info Section -->
+        <div class="info-section">
+            <h2>✨ Por que usar esses simuladores?</h2>
+            <div class="info-grid">
+                <div class="info-item">
+                    <div class="info-item-icon">👁️</div>
+                    <h3>Visualização</h3>
+                    <p>Veja conceitos abstratos de forma visual e intuitiva.</p>
+                </div>
+                <div class="info-item">
+                    <div class="info-item-icon">🎮</div>
+                    <h3>Interatividade</h3>
+                    <p>Ajuste parâmetros e veja os resultados em tempo real.</p>
+                </div>
+                <div class="info-item">
+                    <div class="info-item-icon">📚</div>
+                    <h3>Educativo</h3>
+                    <p>Desenvolvido especificamente para aprendizado eficaz.</p>
+                </div>
+                <div class="info-item">
+                    <div class="info-item-icon">🎓</div>
+                    <h3>Para Todos</h3>
+                    <p>Use na escola, em casa ou em apresentações.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- How to Use Section -->
+        <div class="code-section">
+            <h2>🚀 Como Usar</h2>
+
+            <div class="step">
+                <h3>Opção 1: Online (Mais Fácil) ✨</h3>
+                <p>Clique em "Abrir Simulador" nos cards acima. Pronto! Não precisa instalar nada.</p>
+            </div>
+
+            <div class="step">
+                <h3>Opção 2: Clonar do GitHub</h3>
+                <p>Se quiser usar localmente ou contribuir:</p>
+                <div class="code-block">git clone https://github.com/seu-usuario/simuladores-fisica.git
+cd simuladores-fisica
+# Abra qualquer arquivo .html no navegador</div>
+            </div>
+
+            <div class="step">
+                <h3>Opção 3: GitHub Pages</h3>
+                <p>Acesse a versão hospedada:</p>
+                <div class="code-block">https://seu-usuario.github.io/simuladores-fisica/</div>
+            </div>
+        </div>
+
+        <!-- Setup Section -->
+        <div class="code-section">
+            <h2>⚙️ Colocar no GitHub Pages (Passo a Passo)</h2>
+
+            <div class="step">
+                <h3>Passo 1: Criar Conta GitHub</h3>
+                <p>
+                    Se ainda não tem:
+                    <a href="https://github.com" target="_blank" style="color: #667eea; text-decoration: none; font-weight: bold;">
+                        👉 Criar conta gratuita em github.com
+                    </a>
+                </p>
+            </div>
+
+            <div class="step">
+                <h3>Passo 2: Criar um Novo Repositório</h3>
+                <p>1. No GitHub, clique em "+" → "New repository"</p>
+                <p>2. Nome do repositório: <strong>simuladores-fisica</strong></p>
+                <p>3. Marque: "Public"</p>
+                <p>4. Clique em "Create repository"</p>
+            </div>
+
+            <div class="step">
+                <h3>Passo 3: Fazer Upload dos Arquivos</h3>
+                <p>1. No repositório, clique em "Add file" → "Upload files"</p>
+                <p>2. Arraste estes arquivos:</p>
+                <div class="code-block">index.html
+simulacao_mru.html
+grafico_chuvas_florianopolis.html
+mapa_mental_2lei_newton.svg
+README.md</div>
+                <p>3. Clique em "Commit changes"</p>
+            </div>
+
+            <div class="step">
+                <h3>Passo 4: Ativar GitHub Pages</h3>
+                <p>1. Abra o repositório</p>
+                <p>2. Vá em: <strong>Settings</strong> → <strong>Pages</strong></p>
+                <p>3. Em "Source", selecione: <strong>main</strong></p>
+                <p>4. Clique em "Save"</p>
+                <p>5. Aguarde alguns segundos...</p>
+            </div>
+
+            <div class="step">
+                <h3>Passo 5: Acessar Seu Site</h3>
+                <p>Seu site estará disponível em:</p>
+                <div class="code-block">https://seu-usuario.github.io/simuladores-fisica/</div>
+                <p style="margin-top: 15px; color: #27AE60; font-weight: bold;">✓ Pronto! Agora qualquer pessoa com internet pode acessar!</p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <h3>🌟 Simuladores Interativos de Física</h3>
+            <p>Desenvolvido com ❤️ para ensino e aprendizado</p>
+            <p>© 2026 - Todos os direitos reservados</p>
+            <p style="margin-top: 20px; font-size: 0.9em; opacity: 0.8;">
+                Dados climáticos fornecidos por <a href="https://portal.inmet.gov.br/" target="_blank" style="color: white; text-decoration: underline;">INMET</a>
+            </p>
+            <div class="social-links">
+                <a href="https://github.com" target="_blank" title="GitHub">📱 GitHub</a>
+                <a href="mailto:williams85@gmail.com" title="Email">📧 Contato</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

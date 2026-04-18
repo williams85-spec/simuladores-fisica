@@ -1,0 +1,226 @@
+╔═══════════════════════════════════════════════════════════════════════════════╗
+║                                                                               ║
+║                       🚀 RODAR O SCRIPT AGORA                                ║
+║                                                                               ║
+║                    3 passos SUPER simples e rápidos!                          ║
+║                                                                               ║
+╚═══════════════════════════════════════════════════════════════════════════════╝
+
+
+📋 PRÉ-REQUISITOS (5 minutos):
+════════════════════════════════════════════════════════════════════════════════
+
+✓ Ter conta no GitHub (você já tem!)
+✓ Ter um TOKEN do GitHub
+
+❓ Não tem token? Siga isto:
+
+   1. Acesse: https://github.com/settings/tokens/new
+
+   2. Preencha:
+      - Token name: simuladores-fisica
+      - Expiration: 90 days
+      - Marque: ✓ repo
+
+   3. Clique: "Generate token"
+
+   4. COPIE o token (você só vê UMA VEZ!)
+
+   5. Pronto! Você tem o token!
+
+
+════════════════════════════════════════════════════════════════════════════════
+🔥 AGORA RODE O SCRIPT (2 minutos):
+════════════════════════════════════════════════════════════════════════════════
+
+PASSO 1: Abra o Prompt de Comando
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                                                                             │
+│  1. Pressione as teclas: Win + R  (ao mesmo tempo)                         │
+│                                                                             │
+│  2. Uma caixa aparecerá, digite: cmd                                       │
+│                                                                             │
+│  3. Pressione: Enter                                                        │
+│                                                                             │
+│  ✓ Pronto! Você tem um Prompt de Comando aberto!                           │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+
+PASSO 2: Navegue até a Pasta
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                                                                             │
+│  No Prompt, copie e cole isto:                                             │
+│                                                                             │
+│    cd C:\Users\99875\Desktop\Mapas Mentais Física                          │
+│                                                                             │
+│  Pressione: Enter                                                          │
+│                                                                             │
+│  ✓ Você está na pasta certa!                                              │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+
+PASSO 3: Rode o Script
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                                                                             │
+│  No Prompt, digite: deploy.bat                                             │
+│                                                                             │
+│  Pressione: Enter                                                          │
+│                                                                             │
+│  ✓ O script começa a rodar!                                               │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+
+PASSO 4: Preencha os Dados
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                                                                             │
+│  O script perguntará 3 coisas:                                            │
+│                                                                             │
+│  1️⃣  👤 Digite seu USERNAME do GitHub:                                     │
+│      └─ Exemplo: meu-usuario                                              │
+│      └─ Pressione: Enter                                                   │
+│                                                                             │
+│  2️⃣  🔑 Digite seu TOKEN do GitHub:                                        │
+│      └─ Cole o token que você copiou                                      │
+│      └─ (Pode parecer que não está digitando, mas está! Normal!)           │
+│      └─ Pressione: Enter                                                   │
+│                                                                             │
+│  3️⃣  📧 Digite seu EMAIL do GitHub:                                        │
+│      └─ Exemplo: seu-email@gmail.com                                      │
+│      └─ Pressione: Enter                                                   │
+│                                                                             │
+│  ✓ Pronto! O script faz o resto sozinho!                                  │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+
+PASSO 5: Aguarde (30-60 segundos)
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                                                                             │
+│  O script vai:                                                             │
+│                                                                             │
+│  ✓ Preparar os arquivos                                                   │
+│  ✓ Conectar ao GitHub                                                     │
+│  ✓ Fazer upload de tudo                                                   │
+│  ✓ Ativar GitHub Pages                                                    │
+│                                                                             │
+│  Você verá várias mensagens... não se preocupe!                           │
+│  Deixe o script trabalhar.                                                │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+
+PASSO 6: SUCESSO! 🎉
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                                                                             │
+│  Quando terminar, você verá:                                              │
+│                                                                             │
+│  ✅ DEPLOY CONCLUÍDO COM SUCESSO!                                         │
+│                                                                             │
+│  Seu site está disponível em:                                             │
+│                                                                             │
+│  https://seu-usuario.github.io/simuladores-fisica/                        │
+│                                                                             │
+│  (substitua "seu-usuario" pelo seu username do GitHub)                    │
+│                                                                             │
+│  Pressione Enter para fechar.                                             │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+
+════════════════════════════════════════════════════════════════════════════════
+⏱️  TEMPO TOTAL:
+════════════════════════════════════════════════════════════════════════════════
+
+  Gerar token: 5 minutos
+  Rodar script: 2 minutos
+  Upload: 30-60 segundos
+  ─────────────────────────
+  TOTAL: ~10 minutos
+
+
+════════════════════════════════════════════════════════════════════════════════
+✅ PRONTO! SEU SITE ESTÁ NO AR!
+════════════════════════════════════════════════════════════════════════════════
+
+Depois que o script terminar:
+
+1. Aguarde 2-3 minutos (GitHub processando)
+
+2. Acesse sua URL no navegador:
+   https://seu-usuario.github.io/simuladores-fisica/
+
+3. Você verá a página principal com 3 cards dos simuladores
+
+4. Clique em "Abrir Simulador" para testar
+
+5. Compartilhe o link com qualquer pessoa!
+
+   └─ Alunos
+   └─ Professores
+   └─ Colegas
+   └─ Redes sociais
+   └─ LinkedIn
+
+
+════════════════════════════════════════════════════════════════════════════════
+❌ DEU ERRO?
+════════════════════════════════════════════════════════════════════════════════
+
+Se o script falhar:
+
+1. Verifique se o USERNAME está correto
+   └─ Vá em github.com, seu username aparece no topo direito
+
+2. Verifique se o TOKEN está correto
+   └─ Copie novamente de: github.com/settings/tokens
+   └─ Certifique-se de que está com permissão "repo"
+
+3. Se o token expirou ou está inválido
+   └─ Delete o token antigo
+   └─ Crie um novo
+   └─ Rode o script novamente
+
+4. Se ainda não funcionar
+   └─ Verifique se o Git está instalado
+   └─ Rode: git --version no Prompt
+   └─ Se der erro, baixe e instale: https://git-scm.com/download/win
+   └─ Reinicie o computador
+   └─ Rode o script novamente
+
+
+════════════════════════════════════════════════════════════════════════════════
+📚 PRÓXIMAS VEZES
+════════════════════════════════════════════════════════════════════════════════
+
+Quando você quiser ATUALIZAR seu site:
+
+1. Edite os arquivos .html nesta pasta
+2. Rode o script novamente (deploy.bat)
+3. Seu site será atualizado em segundos!
+
+Nenhuma configuração extra necessária.
+
+
+════════════════════════════════════════════════════════════════════════════════
+🎓 PARABÉNS! 🎉
+════════════════════════════════════════════════════════════════════════════════
+
+Você acabou de colocar seus simuladores educativos no ar!
+
+Seu site agora é acessível para:
+  ✓ Seus alunos
+  ✓ Seus colegas
+  ✓ Qualquer pessoa no mundo
+  ✓ Em qualquer dispositivo (celular, tablet, computador)
+
+Compartilhe e aproveite! 🚀✨
+
+
+════════════════════════════════════════════════════════════════════════════════
+
+Dúvidas? Leia: GERAR_TOKEN.md
+
+Bora lá! 🔥

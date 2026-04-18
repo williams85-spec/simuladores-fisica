@@ -1,0 +1,95 @@
+╔════════════════════════════════════════════════════════════════════════════════════╗
+║                  SEGUNDA LEI DE NEWTON - MAPA MENTAL VISUAL                        ║
+╚════════════════════════════════════════════════════════════════════════════════════╝
+
+
+                                    ╔═══════════════╗
+                                    ║   F = m × a   ║
+                                    ╚═══════╤═══════╝
+                                            │
+                ┌───────────────┬───────────┼───────────┬───────────────┐
+                │               │           │           │               │
+           ┌────▼────┐     ┌────▼────┐ ┌───▼────┐ ┌───▼────┐     ┌─────▼────┐
+           │DEFINIÇÃO│     │FÓRMULA  │ │UNIDADES│ │CONCEITOS│     │VARIAÇÕES │
+           └────┬────┘     └────┬────┘ └───┬────┘ └───┬────┘     └─────┬────┘
+                │               │          │          │                │
+         ┌──────┴──────┐   ┌────┴────┐    ├─ F = N  ├─ Direção       ├─ m = F/a
+         │Força        │   │F = m·a  │    ├─ m = kg ├─ Magnitude     ├─ a = F/m
+         │resultante   │   │          │    ├─ a = m/s² ├─ F ∝ a     │
+         │proporcional │   │Isolações:│    │          │                │
+         │à aceleração │   │m = F/a  │    └─────────┘                │
+         │             │   │a = F/m  │                                │
+         └──────┬──────┘   └────┬────┘                                │
+                │               │                                      │
+                └───────────────┴──────────────────────────────────────┘
+
+
+═══════════════════════════════════════════════════════════════════════════════════════
+
+EXEMPLOS PRÁTICOS                         GRÁFICOS E RELAÇÕES
+═════════════════════════════════════════════════════════════════════════════════════════
+
+🚗 CARRO ACELERANDO                        📊 Força vs Aceleração (m constante)
+   ├─ Motor aplica força
+   ├─ Maior força → maior aceleração         F │     ╱
+   └─ Carro pesado precisa mais força        │  ╱
+                                              │ ╱
+⚽ CHUTAR BOLA                                │╱_______ a
+   ├─ Mesma força em bolas diferentes        0
+   ├─ Bola leve: maior aceleração
+   └─ Bola pesada: menor aceleração      📊 Aceleração vs Massa (F constante)
+
+📍 ELEVADOR                                  a │\
+   ├─ Força cabo > peso → sobe              │  \
+   ├─ Força cabo = peso → velocidade        │   \_____ m
+   └─ Força cabo < peso → desce             │
+
+🦘 PULAR
+   ├─ Força das pernas
+   ├─ Massa do corpo
+   └─ Altura = f(F, m)
+
+🛑 FREIO DO CARRO
+   ├─ Força atrito (oposta ao movimento)
+   └─ Desaceleração (a negativa)
+
+
+═══════════════════════════════════════════════════════════════════════════════════════
+
+COMPARAÇÃO COM OUTRAS LEIS
+═════════════════════════════════════════════════════════════════════════════════════════
+
+        1ª LEI                  2ª LEI                    3ª LEI
+    ═════════════           ═════════════             ═════════════
+F_resultado = 0         F_resultado ≠ 0         Ação = Reação
+
+Repouso ou MRU          Movimento acelerado      Forças em pares
+Velocidade constate     Velocidade variável      Sentidos opostos
+
+
+═════════════════════════════════════════════════════════════════════════════════════════
+
+APLICAÇÕES EM ENGENHARIA
+═════════════════════════════════════════════════════════════════════════════════════════
+
+⚙️  MECÂNICA          ✈️ AVIAÇÃO          🚙 AUTOMÓVEL       🚀 FOGUETES
+   Máquinas e           Aceleração de        Potência do          Empuxo
+   motores              aeronaves            motor                necessário
+
+
+═════════════════════════════════════════════════════════════════════════════════════════
+
+PONTOS-CHAVE PARA MEMORIZAR ⭐
+═════════════════════════════════════════════════════════════════════════════════════════
+
+1️⃣  F = m × a é a fórmula fundamental
+
+2️⃣  Força e aceleração têm a MESMA direção
+
+3️⃣  Para massa constante: F ∝ a (proporcional)
+
+4️⃣  Para força constante: a ∝ 1/m (inversamente proporcional)
+
+5️⃣  Newton é a unidade SI de força (1 N = 1 kg·m/s²)
+
+═════════════════════════════════════════════════════════════════════════════════════════

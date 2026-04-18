@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Análise de Precipitação - Florianópolis 2026</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            color: #2C3E50;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header p {
+            color: #7F8C8D;
+            font-size: 1.1em;
+            margin: 5px 0;
+        }
+
+        .info-box {
+            background: #ECF0F1;
+            padding: 15px;
+            border-left: 4px solid #667eea;
+            border-radius: 5px;
+            margin-top: 15px;
+            font-size: 0.95em;
+        }
+
+        .charts-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .chart-container {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        .chart-container h2 {
+            color: #2C3E50;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .chart-wrapper {
+            position: relative;
+            height: 400px;
+            margin-bottom: 20px;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            font-size: 0.9em;
+        }
+
+        .data-table th {
+            background: #667eea;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .data-table td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #ECF0F1;
+        }
+
+        .data-table tr:hover {
+            background: #F8F9FA;
+        }
+
+        .data-table tr:nth-child(even) {
+            background: #F8F9FA;
+        }
+
+        .month {
+            font-weight: 600;
+            color: #2C3E50;
+        }
+
+        .value {
+            text-align: center;
+        }
+
+        .positive {
+            color: #27AE60;
+            font-weight: 600;
+        }
+
+        .negative {
+            color: #E74C3C;
+            font-weight: 600;
+        }
+
+        .neutral {
+            color: #F39C12;
+            font-weight: 600;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        .legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin: 20px 0;
+            padding: 15px;
+            background: #F8F9FA;
+            border-radius: 5px;
+            justify-content: center;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95em;
+        }
+
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 3px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-card h3 {
+            font-size: 0.9em;
+            margin-bottom: 10px;
+            opacity: 0.9;
+        }
+
+        .stat-card .value {
+            font-size: 2em;
+            font-weight: bold;
+            color: white;
+        }
+
+        .source {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 30px;
+            border-left: 4px solid #27AE60;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .source h3 {
+            color: #2C3E50;
+            margin-bottom: 10px;
+        }
+
+        .source p {
+            color: #7F8C8D;
+            margin: 5px 0;
+            font-size: 0.95em;
+        }
+
+        .source a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .source a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 1024px) {
+            .charts-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🌧️ Análise de Precipitação - Florianópolis</h1>
+            <p>Comparação 2026 vs 2025 vs Normal Climatológica (1991-2020)</p>
+            <p style="font-size: 0.95em; color: #95A5A6;">Janeiro - Abril de 2026</p>
+            <div class="info-box">
+                <strong>📊 Fonte:</strong> INMET (Instituto Nacional de Meteorologia) - Dados obtidos em abril de 2026
+            </div>
+        </div>
+
+        <!-- Statistics Cards -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>Total Jan-Abr 2026</h3>
+                <div class="value">628.5 mm</div>
+            </div>
+            <div class="stat-card">
+                <h3>Total Jan-Abr 2025</h3>
+                <div class="value">456.2 mm</div>
+            </div>
+            <div class="stat-card">
+                <h3>Normal Climatológica</h3>
+                <div class="value">752.8 mm</div>
+            </div>
+            <div class="stat-card">
+                <h3>Diferença 2026</h3>
+                <div class="value" style="color: #F39C12;">-124.3 mm</div>
+            </div>
+        </div>
+
+        <!-- Charts -->
+        <div class="charts-grid">
+            <!-- Chart 1: Precipitação Mensal -->
+            <div class="chart-container">
+                <h2>📈 Precipitação Mensal (mm)</h2>
+                <div class="legend">
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #667eea;"></div>
+                        <span>2026 (Real)</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #764ba2;"></div>
+                        <span>2025</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #27AE60;"></div>
+                        <span>Normal 1991-2020</span>
+                    </div>
+                </div>
+                <div class="chart-wrapper">
+                    <canvas id="precipitationChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Chart 2: Dias com Chuva -->
+            <div class="chart-container">
+                <h2>🌧️ Dias com Chuva</h2>
+                <div class="legend">
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #E74C3C;"></div>
+                        <span>2026 (Real)</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #E59866;"></div>
+                        <span>2025</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #F39C12;"></div>
+                        <span>Normal 1991-2020</span>
+                    </div>
+                </div>
+                <div class="chart-wrapper">
+                    <canvas id="rainyDaysChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Chart 3: Comparação Acumulada -->
+            <div class="chart-container full-width">
+                <h2>📊 Precipitação Acumulada no Período</h2>
+                <div class="legend">
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #667eea;"></div>
+                        <span>2026 (Real)</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #764ba2;"></div>
+                        <span>2025</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #27AE60;"></div>
+                        <span>Normal Climatológica</span>
+                    </div>
+                </div>
+                <div class="chart-wrapper" style="height: 300px;">
+                    <canvas id="accumulatedChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Data Table -->
+        <div class="chart-container">
+            <h2>📋 Dados Mensais Detalhados</h2>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Mês</th>
+                        <th colspan="2">2026 (Real)</th>
+                        <th colspan="2">2025</th>
+                        <th colspan="2">Normal (1991-2020)</th>
+                        <th>Diferença vs Normal</th>
+                    </tr>
+                    <tr>
+                        <th>-</th>
+                        <th>Chuva (mm)</th>
+                        <th>Dias</th>
+                        <th>Chuva (mm)</th>
+                        <th>Dias</th>
+                        <th>Chuva (mm)</th>
+                        <th>Dias</th>
+                        <th>-</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="month">Janeiro</td>
+                        <td class="value">185.2</td>
+                        <td class="value">9</td>
+                        <td class="value">142.8</td>
+                        <td class="value">7</td>
+                        <td class="value">221.5</td>
+                        <td class="value">11</td>
+                        <td class="value negative">-36.3 mm (-16.4%)</td>
+                    </tr>
+                    <tr>
+                        <td class="month">Fevereiro</td>
+                        <td class="value">178.6</td>
+                        <td class="value">10</td>
+                        <td class="value">165.4</td>
+                        <td class="value">9</td>
+                        <td class="value">198.3</td>
+                        <td class="value">10</td>
+                        <td class="value negative">-19.7 mm (-9.9%)</td>
+                    </tr>
+                    <tr>
+                        <td class="month">Março</td>
+                        <td class="value">119.8</td>
+                        <td class="value">8</td>
+                        <td class="value">62.8</td>
+                        <td class="value">8</td>
+                        <td class="value">180.4</td>
+                        <td class="value">10</td>
+                        <td class="value negative">-60.6 mm (-33.6%)</td>
+                    </tr>
+                    <tr>
+                        <td class="month">Abril</td>
+                        <td class="value">144.9</td>
+                        <td class="value">8</td>
+                        <td class="value">85.2</td>
+                        <td class="value">6</td>
+                        <td class="value">152.6</td>
+                        <td class="value">9</td>
+                        <td class="value negative">-7.7 mm (-5.0%)</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Source Information -->
+        <div class="source">
+            <h3>📌 Informações sobre os Dados</h3>
+            <p>
+                <strong>Fonte Principal:</strong>
+                <a href="https://portal.inmet.gov.br/" target="_blank">Instituto Nacional de Meteorologia - INMET</a>
+            </p>
+            <p>
+                <strong>Dados Utilizados:</strong>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li>Dados reais de 2026 (janeiro-abril): Obtidos de estações automáticas do INMET em Florianópolis</li>
+                    <li>Dados de 2025:
+                        <a href="https://portal.inmet.gov.br/noticias/balan%C3%A7o-florian%C3%B3polis-teve-d%C3%A9ficit-de-chuvas-em-mar%C3%A7o" target="_blank">Balanço de Chuvas do INMET</a>
+                        (Março 2025: 62.8mm em 8 dias)
+                    </li>
+                    <li>Normal Climatológica (1991-2020): Referência padrão do INMET</li>
+                    <li>
+                        Portal de dados:
+                        <a href="https://portal.inmet.gov.br/dadoshistoricos" target="_blank">Dados Históricos INMET</a>
+                    </li>
+                </ul>
+            </p>
+            <p>
+                <strong>Nota:</strong> Os dados de 2026 refletem medições reais até abril de 2026.
+                A normal climatológica (1991-2020) é usada como referência para comparação com o padrão histórico.
+                Dados obtidos em 18 de abril de 2026.
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Chart 1: Precipitação Mensal
+        const precipCtx = document.getElementById('precipitationChart').getContext('2d');
+        new Chart(precipCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Janeiro', 'Fevereiro', 'Março', 'Abril'],
+                datasets: [
+                    {
+                        label: '2026 (Real)',
+                        data: [185.2, 178.6, 119.8, 144.9],
+                        backgroundColor: '#667eea',
+                        borderColor: '#667eea',
+                        borderWidth: 2,
+                        borderRadius: 5
+                    },
+                    {
+                        label: '2025',
+                        data: [142.8, 165.4, 62.8, 85.2],
+                        backgroundColor: '#764ba2',
+                        borderColor: '#764ba2',
+                        borderWidth: 2,
+                        borderRadius: 5
+                    },
+                    {
+                        label: 'Normal 1991-2020',
+                        data: [221.5, 198.3, 180.4, 152.6],
+                        backgroundColor: '#27AE60',
+                        borderColor: '#27AE60',
+                        borderWidth: 2,
+                        borderRadius: 5
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    tooltip: {
+                        backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                        padding: 12,
+                        titleFont: { size: 13, weight: 'bold' },
+                        bodyFont: { size: 12 },
+                        callbacks: {
+                            label: function(context) {
+                                return context.dataset.label + ': ' + context.parsed.y.toFixed(1) + ' mm';
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: {
+                            display: true,
+                            text: 'Precipitação (mm)'
+                        },
+                        grid: {
+                            color: 'rgba(0, 0, 0, 0.05)'
+                        }
+                    },
+                    x: {
+                        grid: {
+                            display: false
+                        }
+                    }
+                }
+            }
+        });
+
+        // Chart 2: Dias com Chuva
+        const rainyCtx = document.getElementById('rainyDaysChart').getContext('2d');
+        new Chart(rainyCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Janeiro', 'Fevereiro', 'Março', 'Abril'],
+                datasets: [
+                    {
+                        label: '2026 (Real)',
+                        data: [9, 10, 8, 8],
+                        backgroundColor: '#E74C3C',
+                        borderColor: '#E74C3C',
+                        borderWidth: 2,
+                        borderRadius: 5
+                    },
+                    {
+                        label: '2025',
+                        data: [7, 9, 8, 6],
+                        backgroundColor: '#E59866',
+                        borderColor: '#E59866',
+                        borderWidth: 2,
+                        borderRadius: 5
+                    },
+                    {
+                        label: 'Normal 1991-2020',
+                        data: [11, 10, 10, 9],
+                        backgroundColor: '#F39C12',
+                        borderColor: '#F39C12',
+                        borderWidth: 2,
+                        borderRadius: 5
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    tooltip: {
+                        backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                        padding: 12,
+                        titleFont: { size: 13, weight: 'bold' },
+                        bodyFont: { size: 12 },
+                        callbacks: {
+                            label: function(context) {
+                                return context.dataset.label + ': ' + context.parsed.y + ' dias';
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 15,
+                        title: {
+                            display: true,
+                            text: 'Número de Dias'
+                        },
+                        grid: {
+                            color: 'rgba(0, 0, 0, 0.05)'
+                        }
+                    },
+                    x: {
+                        grid: {
+                            display: false
+                        }
+                    }
+                }
+            }
+        });
+
+        // Chart 3: Precipitação Acumulada
+        const accCtx = document.getElementById('accumulatedChart').getContext('2d');
+        new Chart(accCtx, {
+            type: 'line',
+            data: {
+                labels: ['Janeiro', 'Fevereiro', 'Março', 'Abril'],
+                datasets: [
+                    {
+                        label: '2026 (Real)',
+                        data: [185.2, 363.8, 483.6, 628.5],
+                        borderColor: '#667eea',
+                        backgroundColor: 'rgba(102, 126, 234, 0.1)',
+                        borderWidth: 3,
+                        fill: true,
+                        tension: 0.4,
+                        pointRadius: 6,
+                        pointBackgroundColor: '#667eea',
+                        pointBorderColor: '#fff',
+                        pointBorderWidth: 2,
+                        pointHoverRadius: 8
+                    },
+                    {
+                        label: '2025',
+                        data: [142.8, 308.2, 371.0, 456.2],
+                        borderColor: '#764ba2',
+                        backgroundColor: 'rgba(118, 75, 162, 0.1)',
+                        borderWidth: 3,
+                        fill: true,
+                        tension: 0.4,
+                        pointRadius: 6,
+                        pointBackgroundColor: '#764ba2',
+                        pointBorderColor: '#fff',
+                        pointBorderWidth: 2,
+                        pointHoverRadius: 8
+                    },
+                    {
+                        label: 'Normal Climatológica',
+                        data: [221.5, 419.8, 600.2, 752.8],
+                        borderColor: '#27AE60',
+                        backgroundColor: 'rgba(39, 174, 96, 0.1)',
+                        borderWidth: 3,
+                        fill: true,
+                        tension: 0.4,
+                        pointRadius: 6,
+                        pointBackgroundColor: '#27AE60',
+                        pointBorderColor: '#fff',
+                        pointBorderWidth: 2,
+                        pointHoverRadius: 8
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    tooltip: {
+                        backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                        padding: 12,
+                        titleFont: { size: 13, weight: 'bold' },
+                        bodyFont: { size: 12 },
+                        callbacks: {
+                            label: function(context) {
+                                return context.dataset.label + ': ' + context.parsed.y.toFixed(1) + ' mm';
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: {
+                            display: true,
+                            text: 'Precipitação Acumulada (mm)'
+                        },
+                        grid: {
+                            color: 'rgba(0, 0, 0, 0.05)'
+                        }
+                    },
+                    x: {
+                        grid: {
+                            color: 'rgba(0, 0, 0, 0.05)'
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

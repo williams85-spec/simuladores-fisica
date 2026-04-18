@@ -1,0 +1,262 @@
+📁 ESTRUTURA DO PROJETO - Simuladores Interativos de Física
+═══════════════════════════════════════════════════════════════════════════════
+
+Seu projeto está organizado assim:
+
+📂 simuladores-fisica/ (raiz do repositório)
+│
+├── 📄 index.html ⭐ PRINCIPAL
+│   └─ Página inicial com todos os simuladores
+│   └─ Links para cada simulador
+│   └─ Instruções de uso
+│   └─ Informações gerais
+│
+├── 🚗 simulacao_mru.html
+│   └─ Simulação de Movimento Retilíneo Uniforme
+│   └─ Carrinho animado
+│   └─ Gráficos em tempo real
+│   └─ Controles interativos
+│
+├── 📊 grafico_chuvas_florianopolis.html
+│   └─ Análise de precipitação
+│   └─ Dados reais do INMET
+│   └─ Comparação entre anos
+│   └─ Gráficos interativos
+│
+├── 🧠 mapa_mental_2lei_newton.svg
+│   └─ Visualização em mapa mental
+│   └─ Segunda Lei de Newton
+│   └─ Design colorido e profissional
+│
+├── 📖 README.md
+│   └─ Descrição do projeto
+│   └─ Instruções de uso
+│   └─ Informações técnicas
+│   └─ Créditos e licença
+│
+├── 📘 GITHUB_SETUP.md ⭐ IMPORTANTE
+│   └─ Guia passo a passo para GitHub Pages
+│   └─ Instruções detalhadas
+│   └─ Troubleshooting
+│   └─ Próximos passos
+│
+└── 📋 ESTRUTURA.txt (este arquivo)
+    └─ Mapa da estrutura do projeto
+
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🎯 RESUMO DO QUE FOI CRIADO:
+
+✅ 1. PÁGINA INICIAL (index.html)
+   - Layout profissional e moderno
+   - Cards dos 3 simuladores
+   - Links para GitHub Pages
+   - Instruções de uso
+   - Seção de "Por quê usar?"
+   - Guia de setup
+
+✅ 2. SIMULADOR MRU (simulacao_mru.html)
+   - Movimento Retilíneo Uniforme
+   - Carrinho animado na tela
+   - 2 gráficos em tempo real (posição vs tempo, velocidade vs tempo)
+   - Controles: Play, Pause, Reset
+   - Sliders para ajustar parâmetros
+   - Valores em tempo real
+   - Fórmula visível: s = s₀ + v·t
+
+✅ 3. GRÁFICO DE CHUVAS (grafico_chuvas_florianopolis.html)
+   - Dados reais do INMET
+   - Comparação 2026 vs 2025 vs Normal
+   - 3 gráficos interativos
+   - Tabela detalhada
+   - Período: Jan-Abr 2026
+   - Distância máxima: 100m
+
+✅ 4. MAPA MENTAL (mapa_mental_2lei_newton.svg)
+   - Segunda Lei de Newton
+   - F = m·a
+   - 6 exemplos práticos
+   - Design colorido SVG
+   - Estrutura hierárquica clara
+
+✅ 5. DOCUMENTAÇÃO
+   - README.md: Documentação completa
+   - GITHUB_SETUP.md: Guia visual passo a passo
+   - ESTRUTURA.txt: Este arquivo
+
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🚀 PRÓXIMAS AÇÕES RECOMENDADAS:
+
+1. CRIAR CONTA GITHUB (se ainda não tiver)
+   └─ Acesse: github.com
+   └─ Clique em "Sign up"
+   └─ Siga as instruções
+
+2. SEGUIR GUIA GITHUB_SETUP.md
+   └─ Leia o arquivo GITHUB_SETUP.md
+   └─ Siga cada passo
+   └─ Seu site estará no ar em ~10 minutos
+
+3. TESTAR SEU SITE
+   └─ Acesse: https://seu-usuario.github.io/simuladores-fisica/
+   └─ Clique nos botões dos simuladores
+   └─ Teste a interatividade
+
+4. COMPARTILHAR
+   └─ Compartilhe o link com alunos/professores
+   └─ Adicione ao seu portfólio
+   └─ Publique nas redes sociais
+
+5. EXPANDIR (Futuro)
+   └─ Adicionar simulador de MRUV
+   └─ Adicionar simulador de Queda Livre
+   └─ Mais mapas mentais
+   └─ Seção de exercícios
+
+
+═══════════════════════════════════════════════════════════════════════════════
+
+📊 TECNOLOGIAS UTILIZADAS:
+
+Frontend:
+  ✓ HTML5 (estrutura)
+  ✓ CSS3 (estilo, animações, gradientes)
+  ✓ JavaScript (lógica, interatividade)
+  ✓ Canvas API (animações 2D)
+  ✓ Chart.js (gráficos interativos)
+
+Dados:
+  ✓ INMET (dados meteorológicos reais)
+  ✓ Normal Climatológica 1991-2020
+
+Hospedagem:
+  ✓ GitHub Pages (grátis)
+  ✓ CDN (Chart.js via CDN)
+
+
+═══════════════════════════════════════════════════════════════════════════════
+
+💾 TAMANHO TOTAL:
+
+  - index.html: ~15 KB
+  - simulacao_mru.html: ~20 KB
+  - grafico_chuvas_florianopolis.html: ~18 KB
+  - mapa_mental_2lei_newton.svg: ~12 KB
+  - README.md: ~5 KB
+  - GITHUB_SETUP.md: ~8 KB
+  ─────────────────────────────
+  TOTAL: ~78 KB
+
+⚡ Muito leve! Carrega rapidamente em qualquer conexão.
+
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🔗 LINKS IMPORTANTES:
+
+GitHub:
+  https://github.com
+
+GitHub Pages:
+  https://pages.github.com
+
+Seu repositório será:
+  https://github.com/seu-usuario/simuladores-fisica
+
+Seu site será:
+  https://seu-usuario.github.io/simuladores-fisica/
+
+INMET (dados):
+  https://portal.inmet.gov.br/
+
+
+═══════════════════════════════════════════════════════════════════════════════
+
+✨ FUNCIONALIDADES PRINCIPAIS:
+
+MRU Simulador:
+  ✓ Carrinho animado
+  ✓ Gráficos em tempo real (2)
+  ✓ Ajuste de parâmetros (s₀, v)
+  ✓ Controles (Play, Pause, Reset)
+  ✓ Velocidade de animação (0.25x - 3x)
+  ✓ Valores instantâneos
+  ✓ Fórmula matemática
+  ✓ Responsivo (funciona em celular)
+
+Gráfico de Chuvas:
+  ✓ 3 gráficos interativos
+  ✓ Dados reais do INMET
+  ✓ Tabela detalhada
+  ✓ Comparação de anos
+  ✓ Análise estatística
+  ✓ Tooltips interativos
+  ✓ Design profissional
+  ✓ Responsivo
+
+Mapa Mental:
+  ✓ Estrutura visual clara
+  ✓ Cores e ícones
+  ✓ Exemplos práticos
+  ✓ Gráficos educativos
+  ✓ Formato SVG escalável
+  ✓ Pronto para imprimir
+
+
+═══════════════════════════════════════════════════════════════════════════════
+
+❓ DÚVIDAS FREQUENTES:
+
+P: Por onde começo?
+R: Leia o arquivo GITHUB_SETUP.md
+
+P: Preciso de conhecimento técnico?
+R: Não! O guia é passo a passo visual.
+
+P: Quanto custa?
+R: Nada! GitHub Pages é grátis.
+
+P: Posso editar depois?
+R: Sim! Basta fazer novo upload.
+
+P: Posso adicionar mais simuladores?
+R: Sim! Faça upload do arquivo HTML novo.
+
+P: Como atualizar os dados de chuva?
+R: Edite o arquivo HTML ou crie versão 2026.
+
+P: Posso usar comercialmente?
+R: Sim! É código aberto para fins educacionais.
+
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🎓 CRÉDITOS:
+
+Desenvolvido por: Claude Code (Anthropic)
+Data: 18 de abril de 2026
+Dados climáticos: INMET (Instituto Nacional de Meteorologia)
+Gráficos: Chart.js
+Hospedagem: GitHub Pages
+
+Licença: Open Source para fins educacionais
+
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🚀 BORA LÁ!
+
+Você tem TUDO pronto para colocar seu site no ar!
+
+1. Leia: GITHUB_SETUP.md
+2. Crie conta: github.com
+3. Siga os passos
+4. Seu site estará online em ~10 minutos
+5. Compartilhe com o mundo! 🌍
+
+Boa sorte! ✨
+
+═══════════════════════════════════════════════════════════════════════════════
